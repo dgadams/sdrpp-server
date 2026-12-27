@@ -4,9 +4,8 @@ FROM debian:trixie-slim AS dga-build
 # Consider manually downloading and using the COPY line instead.
 
 WORKDIR /sdrplay
-#ADD https://sdrplay.com/download/hardware-api-linux/?wpdmdl=1906&refresh=6ac861a5625b01791517093 ./SDRplay.run
-#ADD https://sdrplay.com/hardware-api/ ./SDRplay.run
-COPY SDRplay/SDRplay_RSP_API-Linux-3.15.2.run ./sdrplay.run
+# ADD https://sdrplay.com/hardware-api/ ./sdrplay.run
+COPY save/SDRplay/SDRplay_RSP_API-Linux-3.15.2.run ./sdrplay.run
 RUN <<ENDRUN
     chmod +x sdrplay.run
     ./sdrplay.run --tar xvf
@@ -22,7 +21,7 @@ RUN <<ENDRUN
     set -e
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
-    apt-get -y --no-install-recommends install ./sdrpp.deb libusb-1.0-0 libglfw3 binutils busybox
+    apt-get -y --no-install-recommends install ./sdrpp.deb libusb-1.0-0 librtlsdr0 libglfw3 binutils busybox
 ENDRUN
 # sdrpp is installed in /usr/bin/sdrpp
 # libraries are in /usr/lib/libsdrpp_core* and /usr/lib/sdrpp
@@ -51,7 +50,7 @@ EOR
 ######################################################
 # Build the final filesystem in /out by copying IN only what is needed.
 #   - the sdrpp and sdrplay_apiService binaries
-#   - the plugins we want (SDRplay + rtl_tcp, both network/API based, no USB claim by sdrpp)
+#   - the SDRplay, RTL-SDR and RTL-TCP source plugins and RTL-SDR runtime library
 #   - every shared library those binaries need, found with ldd, so there is no
 #     hand-kept library list to maintain when sdrpp or SDRplay versions change
 #   - busybox with all applets, /etc/passwd and /etc/group (for USER nobody)
@@ -73,8 +72,8 @@ RUN <<EOR
     cp -a /usr/bin/sdrpp /sdrplay/amd64/sdrplay_apiService $OUT/sdrpp/
 
 #   plugins: add or remove names here
-#    for p in sdrplay_source rtl_tcp_source; do
-    for p in sdrplay_source ; do
+#   Copy the selected source plugins.
+    for p in sdrplay_source rtl_sdr_source rtl_tcp_source; do
         cp -a /usr/lib/sdrpp/plugins/$p.so $OUT/usr/lib/sdrpp/plugins/
     done
 
@@ -86,7 +85,11 @@ RUN <<EOR
     cp -a /etc/passwd /etc/group $OUT/etc/
 
 #   shared libraries: whatever ldd says the binaries and plugins need
-    for f in /usr/bin/sdrpp /sdrplay/amd64/sdrplay_apiService /usr/bin/busybox $OUT/usr/lib/sdrpp/plugins/*.so; do
+    # Include the RTL-SDR library explicitly, including its runtime SONAME.
+    cp -L --parents /usr/lib/x86_64-linux-gnu/librtlsdr.so.0 $OUT
+
+    for f in /usr/bin/sdrpp /sdrplay/amd64/sdrplay_apiService /usr/bin/busybox \
+             /usr/lib/x86_64-linux-gnu/librtlsdr.so.0 $OUT/usr/lib/sdrpp/plugins/*.so; do
         ldd "$f"
     done | awk '$2=="=>" && $3 ~ /^\// {print $3} $1 ~ /^\// && $2 ~ /^\(/ {print $1}' \
          | sort -u | while read -r lib; do

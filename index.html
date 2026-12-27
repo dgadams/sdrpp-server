@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en-GB"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="en-GB"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang="en-GB"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-GB"> <!--<![endif]-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="alternate" type="application/rss+xml" title="SDRplay Limited Feed" href="https://sdrplay.com//feed/">
+<title>Hardware API &#8211; SDRplay Limited</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="SDRplay Limited &raquo; Feed" href="https://sdrplay.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="SDRplay Limited &raquo; Comments Feed" href="https://sdrplay.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://sdrplay.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsdrplay.com%2Fhardware-api%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://sdrplay.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsdrplay.com%2Fhardware-api%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='fluentform-elementor-widget-css' href='https://sdrplay.com/wp-content/plugins/fluentform/assets/css/fluent-forms-elementor-widget.css?ver=7.0.1' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="x-currency-currency-switcher-style-inline-css">
+
+
+/*# sourceURL=https://sdrplay.com/wp-content/plugins/x-currency/assets/blocks/currency-switcher/style-index.css */
+</style>
+<link rel='stylesheet' id='wc-ppcp-mini-cart-buttons-css' href='https://sdrplay.com/wp-content/plugins/woocommerce-paypal-payments/assets/ppcp-blocks-css-mini-cart-buttons.css?ver=4.2.3' media='all' />
+<link rel='stylesheet' id='wp-theme-css' href='https://sdrplay.com/wp-includes/css/dist/theme/design-tokens.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-components-css' href='https://sdrplay.com/wp-includes/css/dist/components/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-preferences-css' href='https://sdrplay.com/wp-includes/css/dist/preferences/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-block-editor-css' href='https://sdrplay.com/wp-includes/css/dist/block-editor/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-reusable-blocks-css' href='https://sdrplay.com/wp-includes/css/dist/reusable-blocks/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-patterns-css' href='https://sdrplay.com/wp-includes/css/dist/patterns/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-media-utils-css' href='https://sdrplay.com/wp-includes/css/dist/media-utils/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wp-editor-css' href='https://sdrplay.com/wp-includes/css/dist/editor/style.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='sbd_block-cgb-style-css-css' href='https://sdrplay.com/wp-content/plugins/phone-directory/gutenberg/sbd-block/dist/blocks.style.build.css?ver=7.1.9' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-gallery.is-layout-flex){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}:where(.wp-block-gallery.is-layout-grid){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='inf-font-awesome-css' href='https://sdrplay.com/wp-content/plugins/blog-designer-pack/assets/css/font-awesome.min.css?ver=4.1' media='all' />
+<link rel='stylesheet' id='owl-carousel-css' href='https://sdrplay.com/wp-content/plugins/blog-designer-pack/assets/css/owl.carousel.min.css?ver=4.1' media='all' />
+<link rel='stylesheet' id='bdpp-public-style-css' href='https://sdrplay.com/wp-content/plugins/blog-designer-pack/assets/css/bdpp-public.min.css?ver=4.1' media='all' />
+<link rel='stylesheet' id='contact-form-7-css' href='https://sdrplay.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6' media='all' />
+<link rel='stylesheet' id='wpdm-fonticon-css' href='https://sdrplay.com/wp-content/plugins/download-manager/assets/wpdm-iconfont/css/wpdm-icons.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wpdm-front-css' href='https://sdrplay.com/wp-content/plugins/download-manager/assets/css/front.min.css?ver=3.3.83' media='all' />
+<link rel='stylesheet' id='wpdm-front-dark-css' href='https://sdrplay.com/wp-content/plugins/download-manager/assets/css/front-dark.min.css?ver=3.3.83' media='all' />
+<link rel='stylesheet' id='wpdm-modal-css' href='https://sdrplay.com/wp-content/plugins/download-manager/assets/modal/wpdm-modal.min.css?ver=3.3.83' media='all' />
+<link rel='stylesheet' id='google-language-translator-css' href='https://sdrplay.com/wp-content/plugins/google-language-translator/css/style.css?ver=7.0.2' media='' />
+<link rel='stylesheet' id='qcpnd-embed-form-css-css' href='https://sdrplay.com/wp-content/plugins/phone-directory/embed/css/embed-form.css?ver=7.1.9' media='all' />
+<link rel='stylesheet' id='woocommerce-layout-css' href='https://sdrplay.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.4.1' media='all' />
+<style id="woocommerce-layout-inline-css">
+
+	.infinite-scroll .woocommerce-pagination {
+		display: none;
+	}
+/*# sourceURL=woocommerce-layout-inline-css */
+</style>
+<link rel='stylesheet' id='woocommerce-smallscreen-css' href='https://sdrplay.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.4.1' media='only screen and (max-width: 768px)' />
+<link rel='stylesheet' id='woocommerce-general-css' href='https://sdrplay.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.4.1' media='all' />
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+/*# sourceURL=woocommerce-inline-inline-css */
+</style>
+<link rel='stylesheet' id='smart-tabs-shared-fontawesome-css-css' href='https://sdrplay.com/wp-content/plugins/wp-expand-tabs-free/src/Shared/Assets/font-awesome.min.css?ver=3.2.2' media='all' />
+<link rel='stylesheet' id='optincraft-elements-style-css' href='https://sdrplay.com/wp-content/plugins/optincraft/assets/build/css/elements.css?ver=b2839ff2e7045e7ff009' media='all' />
+<link rel='stylesheet' id='optincraft-frontend-style-css' href='https://sdrplay.com/wp-content/plugins/optincraft/assets/build/css/frontend.css?ver=1df5677d2d3f49a45067' media='all' />
+<link rel='stylesheet' id='x-currency-shortcode-css' href='https://sdrplay.com/wp-content/plugins/x-currency/assets/build/css/shortcode.css?ver=ba425c8be896f776d29e' media='all' />
+<link rel='stylesheet' id='jq-openstreet-theme-css-css' href='https://sdrplay.com/wp-content/plugins/phone-directory/assets/openstreet/leaflet.css?ver=7.1.9' media='all' />
+<link rel='stylesheet' id='jq-openstreet-marker-css-css' href='https://sdrplay.com/wp-content/plugins/phone-directory/assets/openstreet/MarkerCluster.css?ver=7.1.9' media='all' />
+<link rel='stylesheet' id='jq-openstreet-MarkerCluster-css-css' href='https://sdrplay.com/wp-content/plugins/phone-directory/assets/openstreet/MarkerCluster.Default.css?ver=7.1.9' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.4' media='all' />
+<style id="elementor-frontend-inline-css">
+.wpr-dc-hidden{display:none!important}.wpr-dc-fallback{margin:0;padding:0}
+.e-heading-base a, .e-paragraph-base a { all: unset; cursor: pointer; }.elementor :where(.e-svg-base) { width: var(--e-svg-width, 65px); height: var(--e-svg-height, 65px); }form[data-element_type="e-form"].form-state-success [data-element_type="e-form-success-message"],form[data-element_type="e-form"].form-state-error [data-element_type="e-form-error-message"]{ display: block; }.elementor-edit-mode [data-element_type="e-form-success-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)),.elementor-edit-mode [data-element_type="e-form-error-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)){ display: block; }.e-background-video { position: relative; overflow: hidden; }.e-background-video__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }.e-background-video__content { position: relative; z-index: 1; flex: 1 1 auto; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view.elementor-empty-view { position: relative; flex: 1 1 auto; min-height: 120px; height: auto; width: 100%; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view > .elementor-first-add { position: absolute; inset: 0; width: 100%; height: 100%; }.e-background-video__controls { z-index: 2; }.e-background-video__play, .e-background-video__pause { appearance: none; -webkit-appearance: none; }.e-background-video.e-background-video--playing .e-background-video__play { display: none; }.e-background-video.e-background-video--paused .e-background-video__pause { display: none; }.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__controls,.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__play,.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__pause { display: none; }.e-accordion-item-header-base { list-style: none; }.e-accordion-item-header-base::-webkit-details-marker { display: none; }.e-accordion-item-base { interpolate-size: allow-keywords; }.e-accordion-item-base::details-content {block-size: 0; overflow: hidden;transition: block-size .3s ease, content-visibility .3s ease allow-discrete;}.e-accordion-item-base[open]::details-content { block-size: auto; }.e-accordion-item-icon-base, .e-accordion-item-icon-open-base { --e-svg-width: auto; --e-svg-height: 100%; }:where(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) .e-svg-base { max-width: 100%; }.e-accordion-item-icon-base.e-accordion-item-icon-base .e-svg-base svg, .e-accordion-item-icon-open-base.e-accordion-item-icon-open-base .e-svg-base svg { width: auto !important; }.e-accordion-item-icon-base svg, .e-accordion-item-icon-open-base svg { transition: transform .3s ease; }.e-accordion-item-base:not([open]) > summary :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) svg { transform: rotate(var(--e-accordion-icon-rotation-closed)); }.e-accordion-item-base[open] > summary :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) svg { transform: rotate(var(--e-accordion-icon-rotation, 180deg)); }.e-accordion-item-header-base.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) > .e-accordion-item-title-base { grid-column: 1; grid-row: 1; }.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) > :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) { grid-column: 2; grid-row: 1; }.e-accordion-item-base .e-accordion-item-icon-open-base.e-accordion-item-icon-open-base { visibility: hidden; }.e-accordion-item-base[open] > summary .e-accordion-item-icon-open-base { visibility: visible; }.e-accordion-item-base[open] > summary:has(.e-accordion-item-icon-open-base) .e-accordion-item-icon-base { visibility: hidden; }.e-list-item-marker-base { --e-svg-width: 0.6em; --e-svg-height: 0.6em; }:where(.e-list-item-marker-base) .e-svg-base { flex-shrink: 0; }.e-list-item-marker-base .e-svg-base svg { display: block; }
+/*# sourceURL=elementor-frontend-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-post-504-css' href='https://sdrplay.com/wp-content/uploads/elementor/css/post-504.css?ver=1798244432' media='all' />
+<link rel='stylesheet' id='font-awesome-5-all-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='font-awesome-4-shim-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='e-animation-fadeInUp-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='e-animation-fadeIn-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://sdrplay.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.4' media='all' />
+<link rel='stylesheet' id='elementor-post-1638-css' href='https://sdrplay.com/wp-content/uploads/elementor/css/post-1638.css?ver=1798244482' media='all' />
+<link rel='stylesheet' id='base-desktop-css' href='https://sdrplay.com/wp-content/uploads/elementor/css/base-desktop.css?ver=6b2f085061f64' media='all' />
+<link rel='stylesheet' id='base-mobile-css' href='https://sdrplay.com/wp-content/uploads/elementor/css/base-mobile.css?ver=6b2f085061f64' media='(max-width:767px)' />
+<link rel='stylesheet' id='roots_app-css' href='https://sdrplay.com/wp-content/themes/stratusx/assets/css/app.css?ver=1' media='all' />
+<link rel='stylesheet' id='roots_child-css' href='https://sdrplay.com/wp-content/themes/stratusx-child/style.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='wpr-text-animations-css-css' href='https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/css/lib/animations/text-animations.min.css?ver=1.7.1075' media='all' />
+<link rel='stylesheet' id='wpr-addons-css-css' href='https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/css/frontend.min.css?ver=1.7.1075' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://sdrplay.com/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1786751376' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-robotoslab-css' href='https://sdrplay.com/wp-content/uploads/elementor/google-fonts/css/robotoslab.css?ver=1786751379' media='all' />
+<script id="jquery-core-js" data-cfasync="false" src="https://sdrplay.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" data-cfasync="false" src="https://sdrplay.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="wpdm-modal-js" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/modal/wpdm-modal.min.js?ver=3.3.83"></script>
+<script id="wpdm-frontend-js-js" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/js/wpdm.min.js?ver=7.2"></script>
+<script id="wpdm-frontjs-js-extra">
+var wpdm_url = {"home":"https://sdrplay.com/","site":"https://sdrplay.com/","ajax":"https://sdrplay.com/wp-admin/admin-ajax.php"};
+var wpdm_js = {"spinner":"\u003Ci class=\"wpdm-icon wpdm-sun wpdm-spin\"\u003E\u003C/i\u003E","client_id":"c5de1a264512aee8f34aaf7f790955b9"};
+var wpdm_strings = {"pass_var":"Password Verified!","pass_var_q":"Please click following button to start download.","start_dl":"Start Download"};
+//# sourceURL=wpdm-frontjs-js-extra
+</script>
+<script id="wpdm-frontjs-js" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/js/front.min.js?ver=3.3.83"></script>
+<script data-wp-strategy="defer" defer id="wc-jquery-blockui-js" src="https://sdrplay.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.4.1"></script>
+<script data-wp-strategy="defer" defer id="wc-js-cookie-js" src="https://sdrplay.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.4.1"></script>
+<script id="woocommerce-js-extra">
+var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_password_show":"Show password","i18n_password_hide":"Hide password"};
+//# sourceURL=woocommerce-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="woocommerce-js" src="https://sdrplay.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.4.1"></script>
+<script id="WCPAY_ASSETS-js-extra">
+var wcpayAssets = {"url":"https://sdrplay.com/wp-content/plugins/woocommerce-payments/dist/"};
+//# sourceURL=WCPAY_ASSETS-js-extra
+</script>
+<script id="x-currency-old-switcher-js" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/build/js/x-currency-old-switcher.js?ver=c3effee8aea9a6607f53"></script>
+<script id="qcpd-markercluster-sbd-js" src="https://sdrplay.com/wp-content/plugins/phone-directory/assets/js/markerclusterer.js?ver=7.1.9"></script>
+<script id="font-awesome-4-shim-js" src="https://sdrplay.com/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js?ver=4.4.4"></script>
+<link rel="https://api.w.org/" href="https://sdrplay.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://sdrplay.com/wp-json/wp/v2/pages/1638" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://sdrplay.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<meta name="generator" content="WooCommerce 11.4.1" />
+<link rel="canonical" href="https://sdrplay.com/hardware-api/" />
+<link rel='shortlink' href='https://sdrplay.com/?p=1638' />
+<style>#flags,#google_language_translator {display:block;float:none;clear:both;vertical-align:middle;text-align:left;}#google_language_translator {width:auto;}#flags ul {float:none!important;}#flags a {display:inline-block;margin-left:0;margin-right:0;}#google_language_translator select.gt_selector {float:none;}p.hello {font-size:12px;color:darkgray;text-align:left;}#flags a {margin-right:2px;}#google_language_translator {display:none;}#google_language_translator select.gt_selector{color:#32373c;}#glt-translate-trigger{left:20px;right:auto;}#glt-translate-trigger &gt; span{color:#ffffff;}#glt-translate-trigger{background:#f89406;}select.gt_selector{width:100%;}</style>    <script type="text/javascript">
+        var qcpnd_tinymce_nonce = '97b3611ea8';
+        var qcpnd_ajaxurl = 'https://sdrplay.com/wp-admin/admin-ajax.php';
+    </script>
+    <style id="woo-custom-stock-status" data-wcss-ver="1.6.7" >.woocommerce div.product .woo-custom-stock-status.in_stock_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.in_stock_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .in_stock_color,ul.products .in_stock_color, li.wc-block-grid__product .in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .in_stock_color { color: #77a464 !important; font-size: inherit }p.in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.only_s_left_in_stock_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.only_s_left_in_stock_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .only_s_left_in_stock_color,ul.products .only_s_left_in_stock_color, li.wc-block-grid__product .only_s_left_in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .only_s_left_in_stock_color { color: #77a464 !important; font-size: inherit }p.only_s_left_in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.can_be_backordered_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.can_be_backordered_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .can_be_backordered_color,ul.products .can_be_backordered_color, li.wc-block-grid__product .can_be_backordered_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .can_be_backordered_color { color: #77a464 !important; font-size: inherit }p.can_be_backordered_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.s_in_stock_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.s_in_stock_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .s_in_stock_color,ul.products .s_in_stock_color, li.wc-block-grid__product .s_in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .s_in_stock_color { color: #77a464 !important; font-size: inherit }p.s_in_stock_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.available_on_backorder_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.available_on_backorder_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .available_on_backorder_color,ul.products .available_on_backorder_color, li.wc-block-grid__product .available_on_backorder_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .available_on_backorder_color { color: #77a464 !important; font-size: inherit }p.available_on_backorder_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.out_of_stock_color { color: #ff0000 !important; font-size: inherit }.woo-custom-stock-status.out_of_stock_color { color: #ff0000 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .out_of_stock_color,ul.products .out_of_stock_color, li.wc-block-grid__product .out_of_stock_color { color: #ff0000 !important; font-size: inherit }.woocommerce-table__product-name .out_of_stock_color { color: #ff0000 !important; font-size: inherit }p.out_of_stock_color { color: #ff0000 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.woocommerce div.product .woo-custom-stock-status.grouped_product_stock_status_color { color: #77a464 !important; font-size: inherit }.woo-custom-stock-status.grouped_product_stock_status_color { color: #77a464 !important; font-size: inherit }.wc-block-components-product-badge{display:none!important;}ul .grouped_product_stock_status_color,ul.products .grouped_product_stock_status_color, li.wc-block-grid__product .grouped_product_stock_status_color { color: #77a464 !important; font-size: inherit }.woocommerce-table__product-name .grouped_product_stock_status_color { color: #77a464 !important; font-size: inherit }p.grouped_product_stock_status_color { color: #77a464 !important; font-size: inherit }.woocommerce div.product .wc-block-components-product-price .woo-custom-stock-status{font-size:16px}.wd-product-stock.stock{display:none}.woocommerce-variation-price:not(:empty)+.woocommerce-variation-availability { margin-left: 0px; }.woocommerce-variation-price{
+		        display:block!important}.woocommerce-variation-availability{
+		        display:block!important}</style><!-- woo-custom-stock-status-color-css --><script></script><!-- woo-custom-stock-status-js --><meta name="og:url" content="https://sdrplay.com/hardware-api/" />        <script data-cfasync="false" type="text/javascript">
+            if(!window.x_currency_data) {
+                window.x_currency_data = {};
+            }
+
+            window.x_currency_data['isPro']               = 'no';
+            window.x_currency_data['mode']                = 'preview';
+            window.x_currency_data['currencies']          = [{"id":"1","active":true,"name":"Pound sterling","code":"GBP","symbol":"\u00a3","flag":"0","rate":"1","rate_type":"fixed","extra_fee":"0","extra_fee_type":"fixed","thousand_separator":",","rounding":"disabled","subtract_amount":"0","max_decimal":"2","decimal_separator":".","symbol_position":"left","disable_payment_gateways":[],"geo_ip_status":"0","geo_countries_status":"disable","disable_countries":[],"welcome_country":"","updated_at":"2026-05-26 17:19:29","flag_url":"https:\/\/sdrplay.com\/wp-content\/plugins\/x-currency\/assets\/images\/flags\/gb.png"},{"id":"2","active":true,"name":"USD","code":"USD","symbol":"$","flag":"0","rate":"1.2792","rate_type":"auto","extra_fee":"0","extra_fee_type":"fixed","thousand_separator":",","rounding":"disabled","subtract_amount":"0","max_decimal":"2","decimal_separator":".","symbol_position":"left","disable_payment_gateways":[],"geo_ip_status":"0","geo_countries_status":"disable","disable_countries":[],"welcome_country":"","updated_at":"2026-12-26 03:19:09","flag_url":"https:\/\/sdrplay.com\/wp-content\/plugins\/x-currency\/assets\/images\/flags\/us.png","format":"%1$s%2$s"},{"id":"3","active":true,"name":"Euro","code":"EUR","symbol":"\u20ac","flag":"0","rate":"1.19259","rate_type":"auto","extra_fee":"0","extra_fee_type":"fixed","thousand_separator":",","rounding":"disabled","subtract_amount":"0","max_decimal":"2","decimal_separator":".","symbol_position":"left","disable_payment_gateways":[],"geo_ip_status":"0","geo_countries_status":"disable","disable_countries":[],"welcome_country":"","updated_at":"2026-12-26 03:19:09","flag_url":"https:\/\/sdrplay.com\/wp-content\/plugins\/x-currency\/assets\/images\/flags\/eu.png"}];
+            window.x_currency_data['selectedCurrency']    = 'GBP';
+            window.x_currency_data['removeQueryString']   = 'yes';
+        </script>
+        <script data-cfasync="false" type="text/javascript">
+    
+    function xCurrencyRemoveURLParams() {
+
+        const searchParams = new URLSearchParams(window.location.search);
+        
+        if(searchParams.has('setcurrency') || searchParams.has('currency')) {
+
+            if("1") {
+                searchParams.delete('currency');
+            }
+            searchParams.delete('setcurrency');
+        
+            const newParams = searchParams.toString();
+        
+            let url;
+
+            if(newParams) {
+                url = window.location.origin + window.location.pathname + '?' + newParams;
+            } else {
+                url = window.location.origin + window.location.pathname;
+            }
+
+            history.replaceState(null, '', url);
+        }
+    }
+    xCurrencyRemoveURLParams();
+</script><!--[if lt IE 9]>
+<script src="https://sdrplay.com/wp-content/themes/stratusx/assets/js/vendor/html5shiv.min.js"></script>
+<script src="https://sdrplay.com/wp-content/themes/stratusx/assets/js/vendor/respond.min.js"></script>
+<![endif]-->
+	<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+	<meta name="generator" content="Elementor 4.4.4; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<meta name="redi-version" content="1.4.1" /><link rel="icon" href="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-1-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-1-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-1-180x180.png" />
+<meta name="msapplication-TileImage" content="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-1-270x270.png" />
+<style id="wp-custom-css">
+.comments-closed {
+    display: none;
+}
+</style>
+<style id="wpr_lightbox_styles">
+				.lg-backdrop {
+					background-color: rgba(0,0,0,0.6) !important;
+				}
+				.lg-toolbar,
+				.lg-dropdown {
+					background-color: rgba(0,0,0,0.8) !important;
+				}
+				.lg-dropdown:after {
+					border-bottom-color: rgba(0,0,0,0.8) !important;
+				}
+				.lg-sub-html {
+					background-color: rgba(0,0,0,0.8) !important;
+				}
+				.lg-thumb-outer,
+				.lg-progress-bar {
+					background-color: #444444 !important;
+				}
+				.lg-progress {
+					background-color: #a90707 !important;
+				}
+				.lg-icon {
+					color: #efefef !important;
+					font-size: 20px !important;
+				}
+				.lg-icon.lg-toogle-thumb {
+					font-size: 24px !important;
+				}
+				.lg-icon:hover,
+				.lg-dropdown-text:hover {
+					color: #ffffff !important;
+				}
+				.lg-sub-html,
+				.lg-dropdown-text {
+					color: #efefef !important;
+					font-size: 14px !important;
+				}
+				#lg-counter {
+					color: #efefef !important;
+					font-size: 14px !important;
+				}
+				.lg-prev,
+				.lg-next {
+					font-size: 35px !important;
+				}
+
+				/* Defaults */
+				.lg-icon {
+				background-color: transparent !important;
+				}
+
+				#lg-counter {
+				opacity: 0.9;
+				}
+
+				.lg-thumb-outer {
+				padding: 0 10px;
+				}
+
+				.lg-thumb-item {
+				border-radius: 0 !important;
+				border: none !important;
+				opacity: 0.5;
+				}
+
+				.lg-thumb-item.active {
+					opacity: 1;
+				}
+	         </style><style id="kirki-inline-styles">#logo img{max-height:100px;width:auto;}.navbar .navbar-nav{margin-top:19px;}.navbar .navbar-toggle{top:19px;}.themo_cart_icon{margin-top:calc(19px + 12px);}.navbar .navbar-nav > li > a, .navbar .navbar-nav > li > a:hover, .navbar .navbar-nav > li.active > a, .navbar .navbar-nav > li.active > a:hover, .navbar .navbar-nav > li.active > a:focus,.banner[data-transparent-header="true"].headhesive--clone .navbar-nav > li > a, .navbar .navbar-nav > li.th-accent{font-family:Lato;font-size:15px;font-weight:400;color:#333333;}.btn-cta-primary,.navbar .navbar-nav>li>a:hover:after,.navbar .navbar-nav>li.active>a:after,.navbar .navbar-nav>li.active>a:hover:after,.navbar .navbar-nav>li.active>a:focus:after,.headhesive--clone .navbar-nav > li > a:hover:after,.banner[data-transparent-header="true"].headhesive--clone .navbar-nav > li > a:hover:after,form input[type=submit],html .woocommerce a.button.alt,html .woocommerce-page a.button.alt,html .woocommerce a.button,html .woocommerce-page a.button,.woocommerce #respond input#submit.alt:hover,.woocommerce a.button.alt:hover,.woocommerce #respond input#submit.alt, .woocommerce button.button.alt, .woocommerce input.button.alt, .woocommerce button.button.alt:hover,.woocommerce input.button.alt:hover,.woocommerce #respond input#submit.disabled,.woocommerce #respond input#submit:disabled,.woocommerce #respond input#submit:disabled[disabled],.woocommerce a.button.disabled,.woocommerce a.button:disabled,.woocommerce a.button:disabled[disabled],.woocommerce button.button.disabled,.woocommerce button.button:disabled,.woocommerce button.button:disabled[disabled],.woocommerce input.button.disabled,.woocommerce input.button:disabled,.woocommerce input.button:disabled[disabled],.woocommerce #respond input#submit.disabled:hover,.woocommerce #respond input#submit:disabled:hover,.woocommerce #respond input#submit:disabled[disabled]:hover,.woocommerce a.button.disabled:hover,.woocommerce a.button:disabled:hover,.woocommerce a.button:disabled[disabled]:hover,.woocommerce button.button.disabled:hover,.woocommerce button.button:disabled:hover,.woocommerce button.button:disabled[disabled]:hover,.woocommerce input.button.disabled:hover,.woocommerce input.button:disabled:hover,.woocommerce input.button:disabled[disabled]:hover,.woocommerce #respond input#submit.alt.disabled,.woocommerce #respond input#submit.alt.disabled:hover,.woocommerce #respond input#submit.alt:disabled,.woocommerce #respond input#submit.alt:disabled:hover,.woocommerce #respond input#submit.alt:disabled[disabled],.woocommerce #respond input#submit.alt:disabled[disabled]:hover,.woocommerce a.button.alt.disabled,.woocommerce a.button.alt.disabled:hover,.woocommerce a.button.alt:disabled,.woocommerce a.button.alt:disabled:hover,.woocommerce a.button.alt:disabled[disabled],.woocommerce a.button.alt:disabled[disabled]:hover,.woocommerce button.button.alt.disabled,.woocommerce button.button.alt.disabled:hover,.woocommerce button.button.alt:disabled,.woocommerce button.button.alt:disabled:hover,.woocommerce button.button.alt:disabled[disabled],.woocommerce button.button.alt:disabled[disabled]:hover,.woocommerce input.button.alt.disabled,.woocommerce input.button.alt.disabled:hover,.woocommerce input.button.alt:disabled,.woocommerce input.button.alt:disabled:hover,.woocommerce input.button.alt:disabled[disabled],.woocommerce input.button.alt:disabled[disabled]:hover,p.demo_store,.woocommerce.widget_price_filter .ui-slider .ui-slider-handle,.th-conversion form input[type=submit],.th-conversion .with_frm_style input[type=submit],.th-pricing-column.th-highlight,.search-submit,.search-submit:hover,.widget .tagcloud a:hover,.footer .tagcloud a:hover,.btn-standard-primary-form form .frm_submit input[type=submit],.btn-standard-primary-form form .frm_submit input[type=submit]:hover,.btn-ghost-primary-form form .frm_submit input[type=submit]:hover,.btn-cta-primary-form form .frm_submit input[type=submit],.btn-cta-primary-form form .frm_submit input[type=submit]:hover,.th-widget-area form input[type=submit],.th-widget-area .with_frm_style .frm_submit input[type=submit],.elementor-widget-themo-header.elementor-view-stacked .th-header-wrap .elementor-icon,.elementor-widget-themo-service-block.elementor-view-stacked .th-service-block-w .elementor-icon{background-color:#045089;}a,.accent,.navbar .navbar-nav .dropdown-menu li.active a,.navbar .navbar-nav .dropdown-menu li a:hover,.navbar .navbar-nav .dropdown-menu li.active a:hover,.page-title h1,.inner-container>h1.entry-title,.woocommerce ul.products li.product .price,.woocommerce ul.products li.product .price del,.woocommerce .single-product .product .price,.woocommerce.single-product .product .price,.woocommerce .single-product .product .price ins,.woocommerce.single-product .product .price ins,.a2c-ghost.woocommerce a.button,.th-cta .th-cta-text span,.elementor-widget-themo-info-card .th-info-card-wrap .elementor-icon-box-title,.map-info h3,.th-pkg-content h3,.th-pricing-cost,#main-flex-slider .slides h1,.th-team-member-social a i:hover,.elementor-widget-toggle .elementor-toggle .elementor-toggle-title,.elementor-widget-toggle .elementor-toggle .elementor-toggle-title.active,.elementor-widget-toggle .elementor-toggle .elementor-toggle-icon,.elementor-widget-themo-header .th-header-wrap .elementor-icon,.elementor-widget-themo-header.elementor-view-default .th-header-wrap .elementor-icon,.elementor-widget-themo-service-block .th-service-block-w .elementor-icon,.elementor-widget-themo-service-block.elementor-view-default .th-service-block-w .elementor-icon,.elementor-widget-themo-header.elementor-view-framed .th-header-wrap .elementor-icon,.elementor-widget-themo-service-block.elementor-view-framed .th-service-block-w .elementor-icon{color:#045089;}.btn-standard-primary,.btn-ghost-primary:hover,.pager li>a:hover,.pager li>span:hover,.a2c-ghost.woocommerce a.button:hover{background-color:#045089;}.btn-standard-primary,.btn-ghost-primary:hover,.pager li>a:hover,.pager li>span:hover,.a2c-ghost.woocommerce a.button:hover,.btn-standard-primary-form form .frm_submit input[type=submit],.btn-standard-primary-form form .frm_submit input[type=submit]:hover,.btn-ghost-primary-form form .frm_submit input[type=submit]:hover,.btn-ghost-primary-form form .frm_submit input[type=submit]{border-color:#045089;}.btn-ghost-primary,.btn-ghost-primary:focus,.th-portfolio-filters a.current,.a2c-ghost.woocommerce a.button,.btn-ghost-primary-form form .frm_submit input[type=submit]{color:#045089;}.btn-ghost-primary,.th-portfolio-filters a.current,.a2c-ghost.woocommerce a.button,.elementor-widget-themo-header.elementor-view-framed .th-header-wrap .elementor-icon,.elementor-widget-themo-service-block.elementor-view-framed .th-service-block-w .elementor-icon{border-color:#045089;}form select:focus,form textarea:focus,form input:focus,.th-widget-area .widget select:focus,.search-form input:focus{border-color:#045089!important;}{color:#f96d64;}.btn-cta-accent,.a2c-cta.woocommerce a.button,.a2c-cta.woocommerce a.button:hover,.btn-standard-accent-form form .frm_submit input[type=submit],.btn-standard-accent-form form .frm_submit input[type=submit]:hover,.btn-ghost-accent-form form .frm_submit input[type=submit]:hover,.btn-cta-accent-form form .frm_submit input[type=submit],.btn-cta-accent-form form .frm_submit input[type=submit]:hover{background-color:#f96d64;}body #booked-profile-page input[type=submit].button-primary,body table.booked-calendar input[type=submit].button-primary,body .booked-modal input[type=submit].button-primary,body table.booked-calendar .booked-appt-list .timeslot .timeslot-people button,body #booked-profile-page .booked-profile-appt-list .appt-block.approved .status-block{background:#f96d64!important;}body #booked-profile-page input[type=submit].button-primary,body table.booked-calendar input[type=submit].button-primary,body .booked-modal input[type=submit].button-primary,body table.booked-calendar .booked-appt-list .timeslot .timeslot-people button,.btn-standard-accent-form form .frm_submit input[type=submit],.btn-standard-accent-form form .frm_submit input[type=submit]:hover,.btn-ghost-accent-form form .frm_submit input[type=submit]:hover,.btn-ghost-accent-form form .frm_submit input[type=submit]{border-color:#f96d64!important;}.btn-standard-accent,.btn-ghost-accent:hover{background-color:#f96d64;border-color:#f96d64;}.btn-ghost-accent,.btn-ghost-accent:focus,.btn-ghost-accent-form form .frm_submit input[type=submit]{color:#f96d64;}.btn-ghost-accent{border-color:#f96d64;}.h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6{font-family:Lato;font-weight:400;}body,p,li{font-family:Lato;font-size:16px;font-weight:400;line-height:1.65;color:#333333;}body{background-color:#FFF;}/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjxAwXjeu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjxAwXjeu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh7USSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjxAwXjeu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6uyw4BMUTPHjx4wXg.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwaPGR_p.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://sdrplay.com/wp-content/fonts/lato/S6u9w4BMUTPHh6UVSwiPGQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style><meta name="generator" content="WordPress Download Manager 3.3.83" />
+                <style>
+        /* WPDM Link Template Styles */        </style>
+                <style>
+
+            :root {
+                --color-primary: #4a8eff;
+                --color-primary-rgb: 74, 142, 255;
+                --color-primary-hover: #5998ff;
+                --color-primary-active: #3281ff;
+                --clr-sec: #6c757d;
+                --clr-sec-rgb: 108, 117, 125;
+                --clr-sec-hover: #6c757d;
+                --clr-sec-active: #6c757d;
+                --color-secondary: #6c757d;
+                --color-secondary-rgb: 108, 117, 125;
+                --color-secondary-hover: #6c757d;
+                --color-secondary-active: #6c757d;
+                --color-success: #018e11;
+                --color-success-rgb: 1, 142, 17;
+                --color-success-hover: #0aad01;
+                --color-success-active: #0c8c01;
+                --color-info: #2CA8FF;
+                --color-info-rgb: 44, 168, 255;
+                --color-info-hover: #2CA8FF;
+                --color-info-active: #2CA8FF;
+                --color-warning: #FFB236;
+                --color-warning-rgb: 255, 178, 54;
+                --color-warning-hover: #FFB236;
+                --color-warning-active: #FFB236;
+                --color-danger: #ff5062;
+                --color-danger-rgb: 255, 80, 98;
+                --color-danger-hover: #ff5062;
+                --color-danger-active: #ff5062;
+                --color-green: #30b570;
+                --color-blue: #0073ff;
+                --color-purple: #8557D3;
+                --color-red: #ff5062;
+                --color-muted: rgba(69, 89, 122, 0.6);
+                --wpdm-font: "Sen", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            }
+
+            .wpdm-download-link.btn.btn-primary {
+                border-radius: 4px;
+            }
+
+
+        </style>
+        </head>
+
+
+<body class="wp-singular page-template-default page page-id-1638 wp-custom-logo wp-theme-stratusx wp-child-theme-stratusx-child theme-stratusx woocommerce-no-js elementor-default elementor-kit-504 elementor-page elementor-page-1638 th-sticky-header">
+        <!-- Preloader Start -->
+        <div id="loader-wrapper">
+            <div id="loader"></div>
+            <div class="loader-section section-left"></div>
+            <div class="loader-section section-right"></div>
+        </div>
+        <!-- Preloader End -->
+    
+
+
+
+  
+<header class="banner navbar navbar-default navbar-static-top dark-header" role="banner" data-transparent-header="true">
+    	<div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <div id="logo">
+                <a href="https://sdrplay.com/">
+                   	                        <img  class="logo-trans logo-reg" src="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-2-301x100.png"  height='100' width='301'   alt="SDRplay Limited" />
+                                        <img  class="logo-main logo-reg" src="https://sdrplay.com/wp-content/uploads/2025/10/cropped-SDRplay_Logo-scaled-2-301x100.png"  height='100' width='301'   alt="SDRplay Limited" />
+				</a>
+            </div>
+        </div>
+
+        <div class='themo_cart_icon'><a href="https://sdrplay.com/cart/"><i class='th-icon th-i-cart'></i></a></div>
+        <nav class="collapse navbar-collapse bs-navbar-collapse" role="navigation">
+            <ul id="menu-new-main-menu" class="nav navbar-nav"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1226"><a href="/">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-944"><a class="dropdown-toggle elementor-item" href="/product">Store <b class="caret"></b></a>
+<ul class="dropdown-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-948"><a href="/product/nrsp-st">nRSP-ST</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-947"><a href="/product/rspduo">RSPduo</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-946"><a href="/product/rspdxr2">RSPdxR2</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-945"><a href="/product/rsp1b">RSP1B</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children dropdown menu-item-2151"><a class="dropdown-toggle elementor-item" href="https://sdrplay.com/sdrconnect/">SDRconnect <b class="caret"></b></a>
+<ul class="dropdown-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1612"><a href="/sdrconnect">Download</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2352"><a href="https://sdrplay.com/try-sdrconnect/">Try SDRconnect</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1609"><a href="/websocket-api">WebSocket API</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2150"><a href="https://sdrplay.com/support/">Support</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children dropdown menu-item-950"><a class="dropdown-toggle elementor-item">Other <b class="caret"></b></a>
+<ul class="dropdown-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-1570"><a href="/hardware-api" aria-current="page">Hardware API</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1571"><a href="/sdruno">SDRuno</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1572"><a href="/useful-links">Useful Links</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children dropdown menu-item-1820"><a class="dropdown-toggle elementor-item" href="#"><img width="24" src="/wp-content/uploads/2026/04/language-icon.fw_-scaled.png"></img> <b class="caret"></b></a>
+<ul class="dropdown-menu">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1829"><a href='#' class='nturl notranslate zh-CN Chinese (Simplified) single-language flag' title='Chinese (Simplified)'><span class='flag size24'></span>中国人</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1823"><a href='#' class='nturl notranslate en English single-language flag' title='English'><span class='flag size24'></span>English</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1827"><a href='#' class='nturl notranslate fi Finnish single-language flag' title='Finnish'><span class='flag size24'></span>suomi</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1830"><a href='#' class='nturl notranslate fr French single-language flag' title='French'><span class='flag size24'></span>Français</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1821"><a href='#' class='nturl notranslate de German single-language flag' title='German'><span class='flag size24'></span>Deutsch</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1826"><a href='#' class='nturl notranslate el Greek single-language flag' title='Greek'><span class='flag size24'></span>ελληνικά</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1828"><a href='#' class='nturl notranslate it Italian single-language flag' title='Italian'><span class='flag size24'></span>Italiana</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1822"><a href='#' class='nturl notranslate ja Japanese single-language flag' title='Japanese'><span class='flag size24'></span>日本語</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1833"><a href='#' class='nturl notranslate pl Polish single-language flag' title='Polish'><span class='flag size24'></span>Polski</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1831"><a href='#' class='nturl notranslate pt Portuguese single-language flag' title='Portuguese'><span class='flag size24'></span>Português</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1832"><a href='#' class='nturl notranslate ru Russian single-language flag' title='Russian'><span class='flag size24'></span>Русский</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1819"><a href='#' class='nturl notranslate es Spanish single-language flag' title='Spanish'><span class='flag size24'></span>Español</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1834"><a href='#' class='nturl notranslate sv Swedish single-language flag' title='Swedish'><span class='flag size24'></span>Svenska</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2127"><a href="#">
+<div class="wp-block-x-currency-currency-switcher"><style> .x-currency-shortcode.switcher-2124{z-index:99999;}.x-currency-shortcode.switcher-2124 .currency-wrap{width:110px;max-height:170px;border-style:solid;border-color:#eeeeee;border-width:1px;padding:0px 0px 0px 0px;border-radius:0px;background-color:#ffffff;left:0px;}.x-currency-shortcode.switcher-2124 .switch{width:100%;color:#010101;padding:1px 1px 1px 1px;margin:0px 0px 0px 0px;font-size:12px;border-radius:0px;background-color:#ffffff;border-style:solid;border-color:#eeeeee;border-width:1px;}.x-currency-shortcode.switcher-2124 .switch .switch-elements{column-gap:8px;justify-content:left;}.x-currency-shortcode.switcher-2124.xc-open .switch{box-shadow:2px;}.x-currency-shortcode.switcher-2124 .dropdown-li > div{column-gap:8px;}.x-currency-shortcode.switcher-2124 .dropdown-ul{grid-gap:0px;}.x-currency-shortcode.switcher-2124 .dropdown-li{padding:10px 10px 10px 10px;color:#000000;justify-content:left;}.x-currency-shortcode.switcher-2124 .dropdown-li > *{font-size:12px;}.x-currency-shortcode.switcher-2124 .dropdown-li.active, .x-currency-shortcode.switcher-2124 .dropdown-li:hover{background:#f6f7f7;}.x-currency-shortcode.switcher-2124 .dropdown-flag{height:20px;width:32px;margin:0px 0px 0px 0px;}.x-currency-shortcode.switcher-2124.open-bottom .currency-wrap{top:38px;}.x-currency-shortcode.switcher-2124.open-top .currency-wrap{bottom:38px;}</style><div class="x-currency x-currency-shortcode switcher-2124" data-wp-interactive="x-currency/switcher" data-wp-context="{ &quot;hide&quot;: true }" data-wp-init="callbacks.initSwitcher"><button class="switch" data-wp-on--click="actions.clickSwitcher" type="button"><div class="switch-elements"><img class="dropdown-flag" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/images/flags/gb.png" alt="Pound sterling"/><span class="symbol">(£)</span></div></button><div class="currency-wrap display-none" data-wp-bind--hidden="state.hideWrapper"><ul class="dropdown-ul"><li data-code="GBP" class="dropdown-li active" data-wp-on--click="actions.clickOption"><div><img class="dropdown-flag" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/images/flags/gb.png" alt="Pound sterling"/><span class="symbol">(£)</span><span class="code">GBP</span></div></li><li data-code="USD" class="dropdown-li " data-wp-on--click="actions.clickOption"><div><img class="dropdown-flag" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/images/flags/us.png" alt="USD"/><span class="symbol">($)</span><span class="code">USD</span></div></li><li data-code="EUR" class="dropdown-li " data-wp-on--click="actions.clickOption"><div><img class="dropdown-flag" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/images/flags/eu.png" alt="Euro"/><span class="symbol">(€)</span><span class="code">EUR</span></div></li></ul></div></div></div>
+</a></li>
+</ul>        </nav>
+	</div>
+</header>
+  <div class="wrap" role="document">
+  
+    <div class="content">
+
+        
+<div class="inner-container">
+	        <h1 class="entry-title">Hardware API</h1>
+    
+	
+        <section class="content-editor">
+    		<div data-elementor-type="wp-post" data-elementor-id="1638" class="elementor elementor-1638">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-zuoldcu elementor-section-full_width elementor-section-height-min-height elementor-section-height-default elementor-section-items-middle wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no wpr-column-slider-no wpr-equal-height-no" data-id="zuoldcu" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-zwsiodr" data-id="zwsiodr" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-26d7290 elementor-widget__width-initial elementor-invisible elementor-widget elementor-widget-heading" data-id="26d7290" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
+					<h1 class="elementor-heading-title elementor-size-default">Hardware API</h1>				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-b5dcda4" data-id="b5dcda4" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-83bcfc8 elementor-invisible elementor-widget elementor-widget-image" data-id="83bcfc8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:150}" data-widget_type="image.default">
+															<img fetchpriority="high" decoding="async" alt="" class="attachment-full size-full wp-image-785" height="1066" sizes="(max-width: 1497px) 100vw, 1497px" src="https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1.png" srcset="https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1.png 1497w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-300x214.png 300w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-600x427.png 600w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-1024x729.png 1024w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-768x547.png 768w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-70x50.png 70w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-112x80.png 112w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-394x281.png 394w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-915x652.png 915w, https://sdrplay.com/wp-content/uploads/2026/01/RSPdxR2-Perspective1-1240x883.png 1240w" width="1497">															</div>
+					</div>
+		</div>
+					</div>
+		</section>
+		<div class="elementor-element elementor-element-9418e95 e-flex e-con-boxed wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no wpr-column-slider-no wpr-equal-height-no e-con e-parent" data-id="9418e95" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-ce20188 elementor-widget elementor-widget-text-editor" data-id="ce20188" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+									<p> </p><p>Download the hardware API from here. The current version is 3.15 and the specification can be found here:</p><p>			<div class="wpyog-doc-box">
+				<div class="wpyog-doc-box-title">
+					<i class="wpyog-doc-icon fa fa-file-pdf-o" aria-hidden="true"></i>
+					<a href="https://sdrplay.com/wp-content/uploads/2026/04/SDRplay_API_Specification_v3.15.pdf" target="_blank" rel="noopener noreferrer">Hardware API Specification</a>
+				</div>
+				<div class="wpyog-doc-box-content">
+					
+<p class="wp-block-paragraph">This document details the SDRplay SDR API. The API provides a common interface for the RSP1, RSP2, RSP2pro, RSP1A, RSP1B, RSPduo, RSPdx and RSPdxR2 devices which make use of the Mirics USB bridge device (MSi2500) and the multi-standard tuner (MSi001).</p>
+				</div>
+			</div>
+			</p>								</div>
+				<div class="elementor-element elementor-element-c763a19 elementor-widget elementor-widget-text-editor" data-id="c763a19" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+									<p>The hardware API operates at a low level and just delivers IQ samples. For a higher level API, use the <a href="/websocket-api/">WebSocket API</a></p><p>Supports all RSPs, does not support the nRSP-ST (use SDRconnect <a href="/websocket-api/">WebSocket API</a>)</p><p>Linux is only tested and supported on Ubuntu LTS distributions up to 24.04 LTS</p><p><div class='w3eden'><!-- WPDM Link Template: Default Template -->
+
+<div class="link-template-default card mb-2">
+    <div class="card-body">
+        <div class="media">
+            <div class="mr-3 img-48"><img decoding="async" class="wpdm_icon" alt="Icon" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/file-type-icons/unknown.svg" /></div>
+            <div class="media-body">
+                <h3 class="package-title"><a href='https://sdrplay.com/download/hardware-api-windows/'>Hardware API Windows</a></h3>
+                <div class="text-muted text-small"><i class="fas fa-copy"></i> 1 file(s) <i class="fas fa-hdd ml-3"></i> 51.5 MB</div>
+            </div>
+            <div class="ml-3">
+                <a class='wpdm-download-link download-on-click btn btn-primary ' rel='nofollow' href='#' data-downloadurl="https://sdrplay.com/download/hardware-api-windows/?wpdmdl=1905&#038;refresh=6b317e925cba01798405778">Download</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div></p><p><div class='w3eden'><!-- WPDM Link Template: Default Template -->
+
+<div class="link-template-default card mb-2">
+    <div class="card-body">
+        <div class="media">
+            <div class="mr-3 img-48"><img decoding="async" class="wpdm_icon" alt="Icon" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/file-type-icons/unknown.svg" /></div>
+            <div class="media-body">
+                <h3 class="package-title"><a href='https://sdrplay.com/download/hardware-api-linux/'>Hardware API Linux</a></h3>
+                <div class="text-muted text-small"><i class="fas fa-copy"></i> 1 file(s) <i class="fas fa-hdd ml-3"></i> 499 KB</div>
+            </div>
+            <div class="ml-3">
+                <a class='wpdm-download-link download-on-click btn btn-primary ' rel='nofollow' href='#' data-downloadurl="https://sdrplay.com/download/hardware-api-linux/?wpdmdl=1906&#038;refresh=6b317e92b0c541798405778">Download</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div></p><p><div class='w3eden'><!-- WPDM Link Template: Default Template -->
+
+<div class="link-template-default card mb-2">
+    <div class="card-body">
+        <div class="media">
+            <div class="mr-3 img-48"><img decoding="async" class="wpdm_icon" alt="Icon" src="https://sdrplay.com/wp-content/plugins/download-manager/assets/file-type-icons/unknown.svg" /></div>
+            <div class="media-body">
+                <h3 class="package-title"><a href='https://sdrplay.com/download/hardware-api-macos/'>Hardware API MacOS</a></h3>
+                <div class="text-muted text-small"><i class="fas fa-copy"></i> 1 file(s) <i class="fas fa-hdd ml-3"></i> 481 KB</div>
+            </div>
+            <div class="ml-3">
+                <a class='wpdm-download-link download-on-click btn btn-primary ' rel='nofollow' href='#' data-downloadurl="https://sdrplay.com/download/hardware-api-macos/?wpdmdl=1907&#038;refresh=6b317e92b1e3c1798405778">Download</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div></p>								</div>
+					</div>
+				</div>
+				</div>
+		    </section>    
+        <!-- Comment form for pages -->
+	<div class="container">        <div class="row">
+			<div class="col-md-12">
+	        
+
+            </div>
+        </div>
+    </div><!-- /.container -->    <!-- End Comment form for pages -->
+    
+        
+                    
+    
+    </div><!-- /.inner-container -->
+    </div><!-- /.content -->
+  </div><!-- /.wrap -->
+
+  
+<div class="prefooter"></div>
+
+<footer class="footer" role="contentinfo">
+	<div class="container">
+							<div class="footer-widgets row th-widget-area">
+              	                    <div class="footer-area-1 col-md-3 col-sm-6">
+                    <section class="widget_text widget custom_html-6 widget_custom_html"><div class="widget_text widget-inner"><div class="textwidget custom-html-widget"><head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+		}
+		.menu1-container hr {
+			width: 100%;
+			border: none;
+			height: 1px;
+			margin-bottom: 10px;
+			margin-top: 5px;
+			background-color: grey;
+		}
+		.menu1-container.open hr {
+			background-color: white;
+		}
+		.menu1-container.auto-open hr {
+			display:none;
+		}
+		.menu1-header {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			background: transparent;
+			color: grey;
+			border: none;
+			cursor: pointer;
+			font-size: 14px;
+			text-align: left;
+			padding-bottom: 10px;
+			padding-left: 0px;
+		}
+		.menu1-items {
+			display: none;
+			color: white;
+			background: transparent;
+			padding: 4px 0px;
+			font-size: 12px;
+		}
+		.menu1-container.open .menu1-items,
+		.menu1-container.auto-open .menu1-items{
+			display: block;
+		}
+		.menu1-items a {
+			display: block;
+			text-align: left;
+			padding: 4px 0px;
+			text-decoration: none;
+			color: white;
+		}
+		.menu1-items a:hover {
+			color: grey;
+		}
+		.arrow1 {
+			margin-left: auto;
+			transition: transform 0.2s ease;
+		}
+		.menu1-search-container{
+			display:flex;
+			gap:6px;
+			padding:8px 0;
+		}
+		.menu1-search{
+			flex:1;
+			padding:6px;
+			background:transparent;
+			border:1px solid grey;
+			color:white;
+			outline:none;
+		}
+		.menu1-search-button{
+			padding:6px 10px;
+			background:#444;
+			color:white;
+			border:1px solid grey;
+			cursor:pointer;
+		}
+		.menu1-search-button:hover{
+			background:#666;
+		}
+	</style>
+</head>
+<body>
+	<div class="menu1-container" id="menu1">
+		<hr>
+		<button class="menu1-header" onclick="toggleMenu1()">
+			<span class="menu1-title">Find a Distributor</span>
+			<span class="arrow1" id="arrow1">▼</span>
+		</button>
+
+		<div class="menu1-items">
+			<div class="menu1-search-container">
+				<input
+					type="text"
+					id="menuSearch"
+					class="menu-search"
+					placeholder="Search..."
+					onkeypress="if(event.key==='Enter'){doSearch()}"
+				>
+				<button class="menu1-search-button" onclick="doSearch()">Search</button>
+			</div>
+			<a href="/distributors">Show All Distributors</a>
+		</div>
+		<hr>
+	</div>
+
+	<script>
+		const menu1 = document.getElementById("menu1");
+		const arrow1 = document.getElementById("arrow1");
+		
+		function toggleMenu1() {
+			if (menu1.classList.contains("auto-open"))
+				return;
+
+			menu1.classList.toggle("open");
+			arrow1.textContent = menu1.classList.contains("open") ? "▲" : "▼";
+		}
+		
+		function checkMenuWidth1(){
+			const threshold = window.innerWidth * 0.25;
+
+			if(menu1.offsetWidth < threshold){
+				menu1.classList.add("auto-open");
+				menu1.classList.remove("open");
+				arrow1.style.display = "none";
+			}else{
+				menu1.classList.remove("auto-open");
+				arrow1.style.display = "block";
+				arrow1.textContent = menu1.classList.contains("open") ? "▲" : "▼";
+			}
+		}
+
+		function doSearch(){
+			const value = document.getElementById("menuSearch").value;
+			if(!value) return;
+			window.location.href = "/distributors/?q=" + encodeURIComponent(value);
+		}
+		
+		window.addEventListener("load", checkMenuWidth1);
+		window.addEventListener("resize", checkMenuWidth1);
+	</script>
+</body></div></div></section>                    </div>
+                                                    <div class="footer-area-2 col-md-3 col-sm-6">
+                    <section class="widget_text widget custom_html-4 widget_custom_html"><div class="widget_text widget-inner"><div class="textwidget custom-html-widget"><head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+		}
+		.menu2-container hr {
+			width: 100%;
+			border: none;
+			height: 1px;
+			margin-bottom: 10px;
+			margin-top: 5px;
+			background-color: grey;
+		}
+		.menu2-container.open hr {
+			background-color: white;
+		}
+		.menu2-container.auto-open hr {
+			display:none;
+		}
+		.menu2-header {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			background: transparent;
+			color: grey;
+			border: none;
+			cursor: pointer;
+			font-size: 14px;
+			text-align: left;
+			padding-bottom: 10px;
+			padding-left: 0px;
+		}
+		.menu2-items {
+			display: none;
+			color: white;
+			background: transparent;
+			padding: 4px 0px;
+			font-size: 12px;
+		}
+		.menu2-container.open .menu2-items,
+		.menu2-container.auto-open .menu2-items{
+			display: block;
+		}
+		.menu2-items a {
+			display: block;
+			text-align: left;
+			padding: 4px 0px;
+			text-decoration: none;
+			color: white;
+		}
+		.menu2-items a:hover {
+			color: grey;
+		}
+		.arrow2 {
+			margin-left: auto;
+			transition: transform 0.2s ease;
+		}
+	</style>
+</head>
+<body>
+	<div class="menu2-container" id="menu2">
+		<hr>
+		<button class="menu2-header" onclick="toggleMenu2()">
+			<span class="menu2-title">Our Offerings</span>
+			<span class="arrow2" id="arrow2">▼</span>
+		</button>
+
+		<div class="menu2-items">
+			<a href="/product">Hardware Products</a>
+			<a href="/sdrconnect">SDRconnect</a>
+			<a href="/websocket-api">WebSocket API</a>
+			<a href="/support">Support</a>
+		</div>
+		<hr>
+	</div>
+
+	<script>
+		const menu2 = document.getElementById("menu2");
+		const arrow2 = document.getElementById("arrow2");
+		
+		function toggleMenu2() {
+			if (menu2.classList.contains("auto-open"))
+				return;
+
+			menu2.classList.toggle("open");
+			arrow2.textContent = menu2.classList.contains("open") ? "▲" : "▼";
+		}
+		
+		function checkMenuWidth2(){
+			const threshold = window.innerWidth * 0.25;
+
+			if(menu2.offsetWidth < threshold){
+				menu2.classList.add("auto-open");
+				menu2.classList.remove("open");
+				arrow2.style.display = "none";
+			}else{
+				menu2.classList.remove("auto-open");
+				arrow2.style.display = "block";
+				arrow2.textContent = menu2.classList.contains("open") ? "▲" : "▼";
+			}
+		}
+		
+		window.addEventListener("load", checkMenuWidth2);
+		window.addEventListener("resize", checkMenuWidth2);
+	</script>
+</body></div></div></section>                    </div>
+                                                     <div class="footer-area-3 col-md-3 col-sm-6">
+                    <section class="widget_text widget custom_html-3 widget_custom_html"><div class="widget_text widget-inner"><div class="textwidget custom-html-widget"><head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+		}
+		.menu3-container hr {
+			width: 100%;
+			border: none;
+			height: 1px;
+			margin-bottom: 10px;
+			margin-top: 5px;
+			background-color: grey;
+		}
+		.menu3-container.open hr {
+			background-color: white;
+		}
+		.menu3-container.auto-open hr {
+			display:none;
+		}
+		.menu3-header {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			background: transparent;
+			color: grey;
+			border: none;
+			cursor: pointer;
+			font-size: 14px;
+			text-align: left;
+			padding-bottom: 10px;
+			padding-left: 0px;
+		}
+		.menu3-items {
+			display: none;
+			color: white;
+			background: transparent;
+			padding: 4px 0px;
+			font-size: 12px;
+		}
+		.menu3-container.open .menu3-items,
+		.menu3-container.auto-open .menu3-items{
+			display: block;
+		}
+		.menu3-items a {
+			display: block;
+			text-align: left;
+			padding: 4px 0px;
+			text-decoration: none;
+			color: white;
+		}
+		.menu3-items a:hover {
+			color: grey;
+		}
+		.arrow3 {
+			margin-left: auto;
+			transition: transform 0.2s ease;
+		}
+	</style>
+</head>
+<body>
+	<div class="menu3-container" id="menu3">
+		<hr>
+		<button class="menu3-header" onclick="toggleMenu3()">
+			<span class="menu3-title">Information</span>
+			<span class="arrow3" id="arrow3">▼</span>
+		</button>
+
+		<div class="menu3-items">
+			<a href="/compliance">Compliance</a>
+			<a href="/policy-statements">Policy Statements</a>
+			<a href="/device-repairs">Device Repairs</a>
+		</div>
+		<hr>
+	</div>
+
+	<script>
+		const menu3 = document.getElementById("menu3");
+		const arrow3 = document.getElementById("arrow3");
+		
+		function toggleMenu3() {
+			if (menu3.classList.contains("auto-open"))
+				return;
+
+			menu3.classList.toggle("open");
+			arrow3.textContent = menu3.classList.contains("open") ? "▲" : "▼";
+		}
+		
+		function checkMenuWidth3(){
+			const threshold = window.innerWidth * 0.25;
+
+			if(menu3.offsetWidth < threshold){
+				menu3.classList.add("auto-open");
+				menu3.classList.remove("open");
+				arrow3.style.display = "none";
+			}else{
+				menu3.classList.remove("auto-open");
+				arrow3.style.display = "block";
+				arrow3.textContent = menu3.classList.contains("open") ? "▲" : "▼";
+			}
+		}
+		
+		window.addEventListener("load", checkMenuWidth3);
+		window.addEventListener("resize", checkMenuWidth3);
+	</script>
+</body></div></div></section>                    </div>
+                                                     <div class="footer-area-4 col-md-3 col-sm-6">
+                    <section class="widget_text widget custom_html-2 widget_custom_html"><div class="widget_text widget-inner"><div class="textwidget custom-html-widget"><head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+		}
+		.menu4-container hr {
+			width: 100%;
+			border: none;
+			height: 1px;
+			margin-bottom: 10px;
+			margin-top: 5px;
+			background-color: grey;
+		}
+		.menu4-container.open hr {
+			background-color: white;
+		}
+		.menu4-container.auto-open hr {
+			display:none;
+		}
+		.menu4-header {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			background: transparent;
+			color: grey;
+			border: none;
+			cursor: pointer;
+			font-size: 14px;
+			text-align: left;
+			padding-bottom: 10px;
+			padding-left: 0px;
+		}
+		.menu4-items {
+			display: none;
+			color: white;
+			background: transparent;
+			padding: 4px 0px;
+			font-size: 12px;
+		}
+		.menu4-container.open .menu4-items,
+		.menu4-container.auto-open .menu4-items{
+			display: block;
+		}
+		.menu4-items a {
+			display: block;
+			text-align: left;
+			padding: 4px 0px;
+			text-decoration: none;
+			color: white;
+		}
+		.menu4-items a:hover {
+			color: grey;
+		}
+		.arrow4 {
+			margin-left: auto;
+			transition: transform 0.2s ease;
+		}
+	</style>
+</head>
+<body>
+	<div class="menu4-container" id="menu4">
+		<hr>
+		<button class="menu4-header" onclick="toggleMenu4()">
+			<span class="menu4-title">Corporate</span>
+			<span class="arrow4" id="arrow4">▼</span>
+		</button>
+
+		<div class="menu4-items">
+			<a href="/press">Press</a>
+			<a href="/about-us">About Us</a>
+			<a href="/contact-us">Contact Us</a>
+		</div>
+		<hr>
+	</div>
+
+	<script>
+		const menu4 = document.getElementById("menu4");
+		const arrow4 = document.getElementById("arrow4");
+		
+		function toggleMenu4() {
+			if (menu4.classList.contains("auto-open"))
+				return;
+
+			menu4.classList.toggle("open");
+			arrow4.textContent = menu3.classList.contains("open") ? "▲" : "▼";
+		}
+		
+		function checkMenuWidth4(){
+			const threshold = window.innerWidth * 0.25;
+
+			if(menu4.offsetWidth < threshold){
+				menu4.classList.add("auto-open");
+				menu4.classList.remove("open");
+				arrow4.style.display = "none";
+			}else{
+				menu4.classList.remove("auto-open");
+				arrow4.style.display = "block";
+				arrow4.textContent = menu4.classList.contains("open") ? "▲" : "▼";
+			}
+		}
+		
+		window.addEventListener("load", checkMenuWidth4);
+		window.addEventListener("resize", checkMenuWidth4);
+	</script>
+</body></div></div></section>
+        		<section class="widget widget-social">
+    		<div class="widget-inner">
+        		        			<div class="soc-widget">
+        			<a target=_blank  href='https://www.facebook.com/sdrplay'><i class='fa fa-facebook'></i></a><a target=_blank  href='https://twitter.com/sdrplay'><i class='fa fa-twitter'></i></a>           			</div>
+    			</div>
+		</section>
+
+		                    </div>
+                				</div>
+			    </div>
+    <div class="footer-btm-bar">        
+        <div class="container">    
+            <div class="footer-copyright row">
+                <div class="col-xs-12">
+                    <p><span class="footer_copy">SDRplay Limited 2014-2026</span>  </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/stratusx-child/*","/wp-content/themes/stratusx/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+            <script>
+                const abmsg = "We noticed an ad blocker. Consider whitelisting us to support the site ❤️";
+                const abmsgd = "download";
+                const iswpdmpropage = 0;
+                jQuery(function($){
+
+                    
+                });
+            </script>
+            <div id="fb-root"></div>
+            <div class="size18" id="flags" style="display:none"><ul class="ui-sortable" id="sortable"><li id="Chinese (Simplified)"><a class="nturl notranslate zh-CN flag Chinese (Simplified)" href="#" title="Chinese (Simplified)"></a>&lt;</li><li id="English"><a class="nturl notranslate en flag English" href="#" title="English"></a>&lt;</li><li id="Finnish"><a class="nturl notranslate fi flag Finnish" href="#" title="Finnish"></a>&lt;</li><li id="French"><a class="nturl notranslate fr flag French" href="#" title="French"></a>&lt;</li><li id="German"><a class="nturl notranslate de flag German" href="#" title="German"></a>&lt;</li><li id="Greek"><a class="nturl notranslate el flag Greek" href="#" title="Greek"></a>&lt;</li><li id="Italian"><a class="nturl notranslate it flag Italian" href="#" title="Italian"></a>&lt;</li><li id="Japanese"><a class="nturl notranslate ja flag Japanese" href="#" title="Japanese"></a>&lt;</li><li id="Polish"><a class="nturl notranslate pl flag Polish" href="#" title="Polish"></a>&lt;</li><li id="Portuguese"><a class="nturl notranslate pt flag Portuguese" href="#" title="Portuguese"></a>&lt;</li><li id="Russian"><a class="nturl notranslate ru flag Russian" href="#" title="Russian"></a>&lt;</li><li id="Spanish"><a class="nturl notranslate es flag Spanish" href="#" title="Spanish"></a>&lt;</li><li id="Swedish"><a class="nturl notranslate sv flag Swedish" href="#" title="Swedish"></a>&lt;</li></ul></div><div id="glt-footer"><div class="default-language-en" id="google_language_translator"></div></div>        <div id="wpdm-side-panel" class="wpdm-sp">
+            <div class="wpdm-sp__backdrop"></div>
+            <div class="wpdm-sp__panel">
+                <div class="wpdm-sp__header">
+                    <h3 class="wpdm-sp__title"></h3>
+                    <button type="button" class="wpdm-sp__close" aria-label="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+                    </button>
+                </div>
+                <div class="wpdm-sp__body">
+                    <div class="wpdm-sp__loader">
+                        <div class="wpdm-sp__spinner"></div>
+                        <span>Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                <script>
+        (function(){
+            var sp = document.getElementById('wpdm-side-panel');
+            if (sp && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                sp.classList.add('wpdm-sp-dark');
+            }
+        })();
+        </script>
+        
+        <style>
+        .wpdm-sp {
+            --sp-bg: #ffffff;
+            --sp-bg-header: #f8fafc;
+            --sp-text: #1e293b;
+            --sp-text-muted: #64748b;
+            --sp-border: #e2e8f0;
+            --sp-shadow: -4px 0 24px rgb(0 0 0 / 0.08), -1px 0 4px rgb(0 0 0 / 0.04);
+            --sp-backdrop: rgb(15 23 42 / 0.3);
+            --sp-close-hover: #f1f5f9;
+            --sp-spinner: var(--color-primary, #6366f1);
+            --sp-width: 680px;
+        }
+        .wpdm-sp.wpdm-sp-dark {
+            --sp-bg: #1e293b;
+            --sp-bg-header: #162032;
+            --sp-text: #f1f5f9;
+            --sp-text-muted: #94a3b8;
+            --sp-border: #334155;
+            --sp-shadow: -4px 0 24px rgb(0 0 0 / 0.3), -1px 0 4px rgb(0 0 0 / 0.2);
+            --sp-backdrop: rgb(0 0 0 / 0.5);
+            --sp-close-hover: #334155;
+        }
+        @media (prefers-color-scheme: dark) {
+            .wpdm-sp:not(.wpdm-sp-light) {
+                --sp-bg: #1e293b;
+                --sp-bg-header: #162032;
+                --sp-text: #f1f5f9;
+                --sp-text-muted: #94a3b8;
+                --sp-border: #334155;
+                --sp-shadow: -4px 0 24px rgb(0 0 0 / 0.3), -1px 0 4px rgb(0 0 0 / 0.2);
+                --sp-backdrop: rgb(0 0 0 / 0.5);
+                --sp-close-hover: #334155;
+            }
+        }
+
+        /* Backdrop */
+        .wpdm-sp__backdrop {
+            position: fixed;
+            inset: 0;
+            background: var(--sp-backdrop);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 999998;
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+        }
+        .wpdm-sp.is-open .wpdm-sp__backdrop {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Panel */
+        .wpdm-sp__panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: var(--sp-width);
+            max-width: 100%;
+            background: var(--sp-bg);
+            box-shadow: var(--sp-shadow);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .wpdm-sp.is-open .wpdm-sp__panel {
+            transform: translateX(0);
+        }
+
+        /* Header */
+        .wpdm-sp__header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--sp-border);
+            background: var(--sp-bg-header);
+            flex-shrink: 0;
+        }
+        .wpdm-sp__title {
+            flex: 1;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--sp-text);
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .wpdm-sp__close {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            color: var(--sp-text-muted);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+            padding: 0;
+        }
+        .wpdm-sp__close:hover {
+            background: var(--sp-close-hover);
+            color: var(--sp-text);
+        }
+
+        /* Body */
+        .wpdm-sp__body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px;
+            color: var(--sp-text);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        .wpdm-sp__body img {
+            max-width: 100% !important;
+            height: auto;
+        }
+        .wpdm-sp__body .w3eden {
+            max-width: 100%;
+        }
+
+        /* Loader */
+        .wpdm-sp__loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 60px 20px;
+            color: var(--sp-text-muted);
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .wpdm-sp__spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--sp-border);
+            border-top-color: var(--sp-spinner);
+            border-radius: 50%;
+            animation: wpdm-sp-spin 0.7s linear infinite;
+        }
+        @keyframes wpdm-sp-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error state */
+        .wpdm-sp__error {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--sp-text-muted);
+            font-size: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .wpdm-sp__error svg {
+            display: block;
+            margin: 0 auto 12px;
+            color: #ef4444;
+            opacity: 0.6;
+        }
+        .wpdm-sp__error-retry {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--sp-spinner);
+            background: none;
+            border: 1px solid var(--sp-border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .wpdm-sp__error-retry:hover {
+            background: var(--sp-close-hover);
+        }
+
+        /* Body scrollbar — slim overlay */
+        .wpdm-sp__body {
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+        .wpdm-sp__body:hover {
+            scrollbar-color: var(--sp-border) transparent;
+        }
+        .wpdm-sp__body::-webkit-scrollbar { width: 4px; }
+        .wpdm-sp__body::-webkit-scrollbar-track { background: transparent; }
+        .wpdm-sp__body::-webkit-scrollbar-thumb {
+            background: transparent;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .wpdm-sp__body:hover::-webkit-scrollbar-thumb {
+            background: var(--sp-border);
+        }
+        .wpdm-sp__body:hover::-webkit-scrollbar-thumb:hover {
+            background: var(--sp-text-muted);
+        }
+
+        /* Prevent body scroll when panel open */
+        body.wpdm-sp-active {
+            overflow: hidden;
+        }
+
+        /* Popup link cursor hint */
+        a.wpdm-popup-link {
+            cursor: pointer;
+        }
+        </style>
+
+        <script>
+        jQuery(function($) {
+            var $sp     = $('#wpdm-side-panel'),
+                $title  = $sp.find('.wpdm-sp__title'),
+                $body   = $sp.find('.wpdm-sp__body'),
+                $loader = $sp.find('.wpdm-sp__loader').detach(),
+                currentUrl = null,
+                xhr = null;
+
+            function openPanel(title, url) {
+                currentUrl = url;
+                $title.text(title);
+                $body.empty().append($loader.clone());
+                $sp.addClass('is-open');
+                $('body').addClass('wpdm-sp-active');
+
+                // Abort any in-flight request
+                if (xhr) xhr.abort();
+
+                xhr = $.post(url, {mode: 'popup'})
+                    .done(function(res) {
+                        $body.html(res);
+                    })
+                    .fail(function(jqXHR, status) {
+                        if (status === 'abort') return;
+                        $body.html(
+                            '<div class="wpdm-sp__error">' +
+                                '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.499-2.599 4.499H4.645c-2.309 0-3.752-2.5-2.598-4.499L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>' +
+                                '<div>Failed to load content.</div>' +
+                                '<button class="wpdm-sp__error-retry">Try Again</button>' +
+                            '</div>'
+                        );
+                    })
+                    .always(function() { xhr = null; });
+            }
+
+            function closePanel() {
+                $sp.removeClass('is-open');
+                $('body').removeClass('wpdm-sp-active');
+                if (xhr) { xhr.abort(); xhr = null; }
+                // Clear body after animation completes
+                setTimeout(function() {
+                    if (!$sp.hasClass('is-open')) {
+                        $body.empty();
+                        currentUrl = null;
+                    }
+                }, 350);
+            }
+
+            // Open: delegate click on .wpdm-popup-link (works for dynamic content)
+            $(document).on('click', '.wpdm-popup-link', function(e) {
+                e.preventDefault();
+                openPanel($(this).data('title') || $(this).text(), this.href);
+            });
+
+            // Close: close button
+            $sp.on('click', '.wpdm-sp__close', closePanel);
+
+            // Close: backdrop click
+            $sp.on('click', '.wpdm-sp__backdrop', closePanel);
+
+            // Close: ESC key
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape' && $sp.hasClass('is-open')) {
+                    closePanel();
+                }
+            });
+
+            // Retry on error
+            $sp.on('click', '.wpdm-sp__error-retry', function() {
+                if (currentUrl) {
+                    var title = $title.text();
+                    openPanel(title, currentUrl);
+                }
+            });
+        });
+        </script>
+    <script id='kirki-viewport-lists'>var kirkiViewports = {"md":{"value":1200,"scale":1,"minWidth":1200,"maxWidth":1200,"title":"Desktop","icon":"desktop","activeIcon":"desktop-hover","id":"md","type":"max"},"tablet":{"value":1199,"scale":1,"minWidth":1199,"maxWidth":1199,"title":"Tablet","icon":"tablet-default","activeIcon":"tablet-hover","type":"max","id":"tablet"},"mobile":{"value":767,"scale":1,"minWidth":767,"maxWidth":767,"title":"Phone","icon":"phone-vr-default","activeIcon":"phone-vr-hover","type":"max","id":"mobile"}};</script><script id='kirki-variable-lists'>var kirkiCSSVariable = {"data":[{"title":"Colors","key":"color","modes":[{"title":"Default","key":"default"}],"variables":[]},{"title":"Numbers","key":"size","modes":[{"title":"Default","key":"default"}],"variables":[]},{"title":"Text Styles","key":"text-style","modes":[{"title":"Default","key":"default"}],"variables":[]},{"title":"Font Family","key":"font-family","modes":[{"title":"Default","key":"default"}],"variables":[]}]};</script><script id="kirki-api-and-nonce">
+			window.wp_kirki = {
+				ajaxUrl: "https://sdrplay.com/wp-admin/admin-ajax.php",
+				restUrl: "https://sdrplay.com/wp-json/",
+				siteUrl: "https://sdrplay.com",
+				apiVersion: "v1",
+				postId: "1638",
+				nonce: "f031f47862",
+				call_from: "",
+				templateId: "",
+				context: {"id":1638,"type":"post"}
+			};
+			</script><script id="wp-importmap" type="importmap">
+{"imports":{"@wordpress/interactivity":"https://sdrplay.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=0c838873c424e941c437"}}
+</script>
+<script id="optincraft/frontend-js-module" src="https://sdrplay.com/wp-content/plugins/optincraft/assets/build/js/frontend/app.js?ver=b6616257065403d5cd8f" type="module"></script>
+<script id="x-currency/blocks-frontend-js-module" src="https://sdrplay.com/wp-content/plugins/x-currency/assets/build/js/blocks-frontend.js?ver=e715968f2fa2ebd7b23a" type="module"></script>
+<link rel="modulepreload" href="https://sdrplay.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=0c838873c424e941c437" id="@wordpress/interactivity-js-modulepreload" data-wp-fetchpriority="low">
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script id="wc-no-js">
+		(function () {
+			var c = document.body.className;
+			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
+			document.body.className = c;
+		})();
+		
+</script>
+<link rel='stylesheet' id='wpyog_font_awesome_css-css' href='https://sdrplay.com/wp-content/plugins/wpyog-documents/css/font-awesome.min.css?ver=1.5.4' media='all' />
+<link rel='stylesheet' id='wpyog_document_front_css-css' href='https://sdrplay.com/wp-content/plugins/wpyog-documents/css/wpyog_document.min.css?ver=1.5.4.1790880764' media='all' />
+<link rel='stylesheet' id='wpdm-auth-forms-css' href='https://sdrplay.com/wp-content/plugins/download-manager/src/User/views/auth-forms.css?ver=3.3.83' media='all' />
+<script id="fluentform-elementor-js-extra">
+var fluentformElementor = {"adminUrl":"https://sdrplay.com/wp-admin/admin.php"};
+//# sourceURL=fluentform-elementor-js-extra
+</script>
+<script id="fluentform-elementor-js" src="https://sdrplay.com/wp-content/plugins/fluentform/assets/js/fluent-forms-elementor-widget.js?ver=7.0.1"></script>
+<script id="wp-hooks-js" src="https://sdrplay.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://sdrplay.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://sdrplay.com/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.2.6"></script>
+<script id="contact-form-7-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2026-11-29 23:26:38+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n != 1;","lang":"en_GB"},"This contact form is placed in the wrong place.":["This contact form is placed in the wrong place."],"Error:":["Error:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+//# sourceURL=contact-form-7-js-translations
+</script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/sdrplay.com\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    },
+    "cached": 1
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://sdrplay.com/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.2.6"></script>
+<script id="jquery-form-js" src="https://sdrplay.com/wp-includes/js/jquery/jquery.form.min.js?ver=4.4.0"></script>
+<script id="scripts-js" src="https://sdrplay.com/wp-content/plugins/google-language-translator/js/scripts.js?ver=7.0.2"></script>
+<script id="qcpnd-embed-form-script-js" src="https://sdrplay.com/wp-content/plugins/phone-directory/embed/js/embed-form.js?ver=7.1.9"></script>
+<script id="wp-private-apis-js" src="https://sdrplay.com/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316"></script>
+<script id="wp-url-js" src="https://sdrplay.com/wp-includes/js/dist/url.min.js?ver=3533885da07b0c3f7107"></script>
+<script id="wp-api-fetch-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "default", {"translation-revision-date":"2026-11-24 09:39:59+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n != 1;","lang":"en_GB"},"Could not get a valid response from the server.":["Could not get a valid response from the server."],"Unable to connect. Please check your Internet connection.":["Unable to connect. Please check your Internet connection."],"Media upload failed. If this is a photo or a large image, please scale it down and try again.":["Media upload failed. If this is a photo or a large image, please scale it down and try again."],"The response is not a valid JSON response.":["The response is not a valid JSON response."]}},"comment":{"reference":"wp-includes\/js\/dist\/api-fetch.js"}} );
+//# sourceURL=wp-api-fetch-js-translations
+</script>
+<script id="wp-api-fetch-js" src="https://sdrplay.com/wp-includes/js/dist/api-fetch.min.js?ver=6cf932e67c46d9f2e92d"></script>
+<script id="wp-api-fetch-js-after">
+wp.apiFetch.use( wp.apiFetch.createRootURLMiddleware( "https://sdrplay.com/wp-json/" ) );
+wp.apiFetch.nonceMiddleware = wp.apiFetch.createNonceMiddleware( "f031f47862" );
+wp.apiFetch.use( wp.apiFetch.nonceMiddleware );
+wp.apiFetch.use( wp.apiFetch.mediaUploadMiddleware );
+wp.apiFetch.nonceEndpoint = "https://sdrplay.com/wp-admin/admin-ajax.php?action=rest-nonce";
+//# sourceURL=wp-api-fetch-js-after
+</script>
+<script id="moment-js" src="https://sdrplay.com/wp-includes/js/dist/vendor/moment.min.js?ver=2.31.0"></script>
+<script id="moment-js-after">
+moment.updateLocale( 'en_GB', {"months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"week":{"dow":1},"longDateFormat":{"LT":"g:i a","LTS":null,"L":null,"LL":"F j, Y","LLL":"j F Y H:i","LLLL":null}} );
+//# sourceURL=moment-js-after
+</script>
+<script id="lodash-js" src="https://sdrplay.com/wp-includes/js/dist/vendor/lodash.min.js?ver=4.18.1"></script>
+<script id="lodash-js-after">
+window.lodash = _.noConflict();
+//# sourceURL=lodash-js-after
+</script>
+<script id="wpr-particles-js" src="https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/particles/particles.js?ver=3.0.6"></script>
+<script id="wpr-jarallax-js" src="https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/jarallax/jarallax.min.js?ver=1.12.7"></script>
+<script id="wpr-parallax-hover-js" src="https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/js/lib/parallax/parallax.min.js?ver=1.0"></script>
+<script id="qcpd-openstreet-sbd-js" src="https://sdrplay.com/wp-content/plugins/phone-directory/assets/openstreet/leaflet.js?ver=7.1.9"></script>
+<script id="qcpd-openstreet-marker-sbd-js" src="https://sdrplay.com/wp-content/plugins/phone-directory/assets/openstreet/leaflet.markercluster.js?ver=7.1.9"></script>
+<script id="sourcebuster-js-js" src="https://sdrplay.com/wp-content/plugins/woocommerce/assets/js/sourcebuster/sourcebuster.min.js?ver=11.4.1"></script>
+<script id="wc-order-attribution-js-extra">
+var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"https://sdrplay.com/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true,"cookieFields":["current.typ","current_add.rf","current.cmp","current.src","current.mdm","current.cnt","current.id","current.trm","current.plt","current.fmt","current.tct","current_add.ep","current_add.fd","session.pgs","udata.vst","udata.uag"]},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
+//# sourceURL=wc-order-attribution-js-extra
+</script>
+<script id="wc-order-attribution-js" src="https://sdrplay.com/wp-content/plugins/woocommerce/assets/js/frontend/order-attribution.min.js?ver=11.4.1"></script>
+<script id="google-recaptcha-js" src="https://www.google.com/recaptcha/api.js?render=6LeFioYtAAAAAKljeM1xHyp9xyap08rk74hWWLrQ&#038;ver=3.0"></script>
+<script id="wp-polyfill-js" src="https://sdrplay.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"></script>
+<script id="wpcf7-recaptcha-js-before">
+var wpcf7_recaptcha = {
+    "sitekey": "6LeFioYtAAAAAKljeM1xHyp9xyap08rk74hWWLrQ",
+    "actions": {
+        "homepage": "homepage",
+        "contactform": "contactform"
+    }
+};
+//# sourceURL=wpcf7-recaptcha-js-before
+</script>
+<script id="wpcf7-recaptcha-js" src="https://sdrplay.com/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.2.6"></script>
+<script id="elementor-webpack-runtime-js" src="https://sdrplay.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.4"></script>
+<script id="elementor-frontend-modules-js" src="https://sdrplay.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.4"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://sdrplay.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.4","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"e_optimized_markup":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true},"urls":{"assets":"https:\/\/sdrplay.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/sdrplay.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/sdrplay.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"51f11e3c39","atomicFormsSendForm":"43513327b9"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":1638,"title":"Hardware%20API%20%E2%80%93%20SDRplay%20Limited","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://sdrplay.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.4"></script>
+<script id="t_vendor_footer-js" src="https://sdrplay.com/wp-content/themes/stratusx/assets/js/vendor/vendor_footer.js?ver=1.2"></script>
+<script id="roots_main-js" src="https://sdrplay.com/wp-content/themes/stratusx/assets/js/main.js?ver=1.3"></script>
+<script id="glt_widget_script-js-before">
+window.gtranslateSettings = /* document.write */ {"default_language": "en", "languages": ["zh-CN","en","fi","fr","de","el","it","ja","pl","pt","ru","es","sv"], "wrapper_selector": "#google_language_translator"}
+//# sourceURL=glt_widget_script-js-before
+</script>
+<script id="glt_widget_script-js" src="https://cdn.gtranslate.net/widgets/latest/dropdown.js?ver=7.0.2"></script>
+<script id="wpr-addons-js-js-extra">
+var WprConfig = {"ajaxurl":"https://sdrplay.com/wp-admin/admin-ajax.php","resturl":"https://sdrplay.com/wp-json/wpraddons/v1","nonce":"f04223ccee","addedToCartText":"was added to cart","viewCart":"View Cart","comparePageID":"","comparePageURL":"https://sdrplay.com/hardware-api/","wishlistPageID":"","wishlistPageURL":"https://sdrplay.com/hardware-api/","chooseQuantityText":"Please select the required number of items.","site_key":"","site_key_v2":"","is_admin":"","input_empty":"Please fill out this field","select_empty":"Nothing selected","file_empty":"Please upload a file","recaptcha_error":"Recaptcha Error","woo_shop_ppp":"9","woo_shop_cat_ppp":"9","woo_shop_tag_ppp":"9","is_product_category":"","is_product_tag":"","sticky_section":"on"};
+//# sourceURL=wpr-addons-js-js-extra
+</script>
+<script id="wpr-addons-js-js" data-cfasync="false" src="https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/js/frontend.min.js?ver=1.7.1075"></script>
+<script id="wpr-modal-popups-js-js" src="https://sdrplay.com/wp-content/plugins/royal-elementor-addons/assets/js/modal-popups.min.js?ver=1.7.1075"></script>
+<script data-cfasync="false" id="cfturnstile-woo-express-js-before">
+window.cfturnstileExpressVars={"sitekey":"0x4AAAAAAFYgTvNPbqC7NoYH","language":"auto","theme":"auto","api":"https:\/\/challenges.cloudflare.com\/turnstile\/v0\/api.js?render=explicit"};
+//# sourceURL=cfturnstile-woo-express-js-before
+</script>
+<script id="cfturnstile-woo-express-js" src="https://sdrplay.com/wp-content/plugins/simple-cloudflare-turnstile/js/integrations/woocommerce-express.js?ver=1.1"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://sdrplay.com/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://sdrplay.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>
+<!-- Dynamic page generated in 1.399 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2026-12-27 21:09:38 -->
+
+<!-- super cache -->

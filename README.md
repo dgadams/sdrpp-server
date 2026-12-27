@@ -1,20 +1,22 @@
 # SDR++ Server
 
-Run the AMD64 SDR++ server using the prebuilt Docker Hub image `dgadams/sdr-server`. The project also contains the Dockerfile used to assemble an image with SDRplay, RTL-SDR and RTL-TCP source plugins.
+Run the AMD64 SDR++ server using the prebuilt Docker Hub image `dgadams/sdrpp-server`. The project also contains the Dockerfile used to assemble an image with SDRplay and RTL-SDR source plugins.
 
 ## Host prerequisite: udev rules
 
 The SDRplay udev rule is necessary on the Linux host for the container to access the receiver. The project supplies `66-sdrplay.rules`. Ensure the rule is installed and applied on the host before starting the container.
 
-## Run the prebuilt image
+Contents of `66-sdrplay.rules`
 
-Pull the image from Docker Hub
-
-```sh
-docker pull dgadams/sdr-server
+```udev
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="1df7", MODE="0666"
 ```
 
-In `sdrpp.yml`, set the service's `image` field to `dgadams/sdr-server`. The checked-in file currently references `dgadams/sdrpp-server`. Also review the host path for the SDR++ configuration directory. The service maps the USB bus and publishes port 5259.
+## Run the prebuilt image
+
+Compose pulls the image from Docker Hub if it is missing locally.
+
+The supplied `sdrpp.yml` maps the USB bus and publishes port 5259. Review the host configuration directory in the volume mount before starting the service.
 
 Start, inspect and stop the service with
 
@@ -28,16 +30,20 @@ The Compose service enables an init process and uses `unless-stopped` restart be
 
 ## Configuration
 
-The image includes defaults from `files/conf.d/`. The bind mount at `/sdrpp/conf.d` replaces the directory visible to the application with the host directory. Settings saved there persist on the host across restarts. Use settings appropriate to the connected receiver.
+The volume entry `/home/doug/.sdr++:/sdrpp/conf.d` maps a directory on the Docker host to the configuration directory inside the container. The left side is the host path and the right side is the container path. Change the left side to the absolute path of your own SDR++ settings directory.
 
-The SDRplay, RTL-SDR and RTL-TCP source plugins are included. RTL-TCP receives samples from a separate RTL-TCP server.
+The mounted directory replaces the image's defaults at that location. Prepare it with a suitable `config.json` and source settings for your receiver before starting the service. The project includes defaults under `files/conf.d/` that can be used as a starting point. The container needs to be able to read and write the mounted directory so SDR++ can save changes.
+
+Settings saved in the mounted directory remain on the host when the container stops or is recreated. Keep a backup if you want to preserve a known working configuration.
+
+The SDRplay and RTL-SDR source plugins are included.
 
 ## Optional local build
 
 A local build is only needed when changing the image. The Dockerfile targets Linux AMD64 and expects the licensed SDRplay API installer at the path specified by its COPY instruction. It downloads the upstream SDR++ nightly package, which may change over time.
 
 ```sh
-docker build --platform linux/amd64 -t dgadams/sdr-server .
+docker build --platform linux/amd64 -t dgadams/sdrpp-server .
 ```
 
 The build includes `librtlsdr0` and collects the runtime dependencies of the selected binaries and plugins. SDRplay API software is subject to the vendor's license terms.
@@ -54,7 +60,7 @@ The build includes `librtlsdr0` and collects the runtime dependencies of the sel
 
 ## References
 
-- [Docker Hub image](https://hub.docker.com/r/dgadams/sdr-server)
+- [Docker Hub image](https://hub.docker.com/r/dgadams/sdrpp-server)
 - [SDR++](https://www.sdrpp.org/)
 - [SDR++ releases](https://github.com/AlexandreRouma/SDRPlusPlus/releases)
 - [SDRplay](https://sdrplay.com/)
